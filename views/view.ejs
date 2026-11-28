@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= issue.title %> | Issue Radar</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/dashboard.js" defer></script>
+  </head>
+
+  <body>
+    <%- include('header') -%>
+
+    <main class="page-shell">
+      <section class="dashboard dashboard-split">
+        <%- include('browse') -%>
+        <%- include('issue', { issue }) -%>
+      </section>
+
+      <%- include('activity') -%>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Issue Radar</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/dashboard.js" defer></script>
+  </head>
+
+  <body>
+    <%- include('header') -%>
+
+    <main class="page-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">GitLab Webhooks + WebSocket</p>
+          <h1>Live issue dashboard</h1>
+          <p>
+            This page fetches issues from GitLab through the REST API and updates connected clients in real time when GitLab sends issue webhook events.
+          </p>
+        </div>
+
+        <div class="hero-card">
+          <span class="hero-number"><%= issues.length %></span>
+          <span class="hero-label">Tracked issues</span>
+        </div>
+      </section>
+
+      <section class="dashboard">
+        <%- include('browse') -%>
+      </section>
+
+      <%- include('activity') -%>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </body>
+</html>

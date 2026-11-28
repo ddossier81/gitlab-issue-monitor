@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= statusCode %> | Issue Radar</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+
+  <body>
+    <%- include('header') -%>
+
+    <main class="page-shell">
+      <section class="error-panel">
+        <p class="eyebrow">Application message</p>
+        <h1><%= statusCode %></h1>
+        <h2><%= title %></h2>
+        <p><%= message %></p>
+
+        <% if (details) { %>
+          <pre class="error-details"><%= details %></pre>
+        <% } %>
+
+        <a class="primary-link" href="/">Back to dashboard</a>
+      </section>
+    </main>
+  </body>
+</html>

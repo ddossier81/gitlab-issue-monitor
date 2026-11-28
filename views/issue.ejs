@@ -1,0 +1,57 @@
+<article class="issue-detail" id="issue-detail" data-issue-id="<%= issue.id %>">
+  <div class="issue-detail-header">
+    <div>
+      <p class="eyebrow">Selected issue</p>
+      <h1 id="detail-title"><%= issue.title %></h1>
+    </div>
+
+    <span
+      id="detail-state"
+      class="issue-state issue-state-<%= issue.state.toLowerCase() %>"
+    >
+      <%= issue.state %>
+    </span>
+  </div>
+
+  <div class="issue-meta-grid">
+    <div>
+      <span>Created by</span>
+      <strong><%= issue.author %></strong>
+    </div>
+
+    <div>
+      <span>Created on</span>
+      <strong><%= issue.createdOn %></strong>
+    </div>
+
+    <div>
+      <span>Comments</span>
+      <strong><%= issue.comments.length %></strong>
+    </div>
+  </div>
+
+  <section class="issue-description">
+    <h2>Description</h2>
+    <p id="detail-description"><%= issue.description || 'No description provided.' %></p>
+  </section>
+
+  <section class="comments-section">
+    <h2>Comments</h2>
+
+    <% if (issue.comments.length === 0) { %>
+      <p class="muted">No comments yet.</p>
+    <% } %>
+
+    <ul class="comments">
+      <% issue.comments.forEach(comment => { %>
+        <li class="comment-card">
+          <div class="comment-header">
+            <h3><%= comment.author %></h3>
+            <span><%= comment.createdOn %></span>
+          </div>
+          <p><%= comment.text %></p>
+        </li>
+      <% }) %>
+    </ul>
+  </section>
+</article>

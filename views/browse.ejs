@@ -1,0 +1,52 @@
+<aside class="issue-sidebar">
+  <div class="panel-heading">
+    <div>
+      <p class="eyebrow">Repository issues</p>
+      <h2>Browse issues</h2>
+    </div>
+    <span class="issue-count" id="issue-count"><%= issues.length %></span>
+  </div>
+
+  <div class="tools">
+    <label class="search-label" for="issue-search">Search issues</label>
+    <input
+      id="issue-search"
+      class="search-input"
+      type="search"
+      placeholder="Search title or description..."
+      autocomplete="off"
+    />
+
+    <div class="filter-group" aria-label="Issue state filters">
+      <button class="filter-button active" type="button" data-filter="all">All</button>
+      <button class="filter-button" type="button" data-filter="open">Open</button>
+      <button class="filter-button" type="button" data-filter="closed">Closed</button>
+    </div>
+  </div>
+
+  <ul class="issue-list" id="issue-list">
+    <% issues.forEach(issue => { %>
+      <li
+        class="issue-list-item"
+        data-title="<%= issue.title %>"
+        data-description="<%= issue.description %>"
+        data-state="<%= issue.state.toLowerCase() %>"
+      >
+        <a href="/issues/<%= issue.id %>" class="issue-card" id="issue-<%= issue.id %>">
+          <div>
+            <h3 class="issue-card-title"><%= issue.title %></h3>
+            <p class="issue-card-meta">
+              #<%= issue.id %> · <%= issue.author %> · <%= issue.createdOn %>
+            </p>
+          </div>
+
+          <span class="issue-state issue-state-<%= issue.state.toLowerCase() %>">
+            <%= issue.state %>
+          </span>
+        </a>
+      </li>
+    <% }) %>
+  </ul>
+
+  <p class="empty-state" id="empty-state" hidden>No issues match your search.</p>
+</aside>
